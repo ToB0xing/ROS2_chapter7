@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="fishbot">
+    <!-- 引入机器人身体部分的宏定义 -->
+    <xacro:include filename="$(find fishbot_description)/urdf/fishbot/base.urdf.xacro"/>
+    <!-- 引入机器人IMU传感器部分的宏定义 -->
+    <xacro:include filename="$(find fishbot_description)/urdf/fishbot/sensor/imu.urdf.xacro"/>
+    <!-- 引入机器人雷达传感器部分的宏定义 -->
+    <xacro:include filename="$(find fishbot_description)/urdf/fishbot/sensor/laser.urdf.xacro"/>
+    <!-- 引入机器人视觉传感器部分的宏定义 -->
+    <xacro:include filename="$(find fishbot_description)/urdf/fishbot/sensor/camera.urdf.xacro"/>
+    <!-- 引入机器人轮子部件的宏定义 -->
+    <xacro:include filename="$(find fishbot_description)/urdf/fishbot/actuator/wheel.urdf.xacro"/>
+    <!-- 引入机器人万向轮部件的宏定义 -->
+    <xacro:include filename="$(find fishbot_description)/urdf/fishbot/actuator/caster.urdf.xacro"/>
+    <!-- 引入机器人Gazebo插件的宏定义 -->
+    <xacro:include filename="$(find fishbot_description)/urdf/fishbot/plugins/gazebo_control_plugin.xacro"/>
+    <xacro:include filename="$(find fishbot_description)/urdf/fishbot/plugins/gazebo_sensor_plugin.xacro"/>
+    <!-- 引入机器人ros2_control的宏定义 -->
+    <xacro:include filename="$(find fishbot_description)/urdf/fishbot/fishbot.ros2_control.xacro"/> 
+
+    <!-- 使用宏定义来实例化机器人部件 -->
+    <xacro:base_xacro length="0.12" radius="0.10"/>
+    <xacro:imu_xacro xyz="0.0 0.0 0.02"/>
+    <xacro:camera_xacro xyz="0.10 0.0 0.075"/>
+    <xacro:laser_xacro xyz="0.0 0.0 0.10"/>
+    <xacro:wheel_xacro wheel_name="wheel_left" xyz="0.0 0.10 -0.06"/>
+    <xacro:wheel_xacro wheel_name="wheel_right" xyz="0.0 -0.10 -0.06"/>
+    <xacro:caster_xacro caster_name="caster_front" xyz="0.08 0.0 -0.074"/>
+    <xacro:caster_xacro caster_name="caster_back" xyz="-0.08 0.0 -0.074"/> 
+    <!-- <xacro:gazebo_control_plugin/> -->
+    <xacro:gazebo_sensor_plugin/>
+    <xacro:fishbot_ros2_control/>
+    
+</robot>
